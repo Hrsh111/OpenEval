@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+mkdir -p "$(dirname "{{ spec.deliverable.path }}")"
+
+{% if spec.deliverable.type == "json" -%}
+cat > "{{ spec.deliverable.path }}" <<'JSON'
+{
+  "task": "{{ spec.name }}",
+  "status": "ok",
+  "answer": {
+    "summary": "Reference answer placeholder for {{ spec.name }}.",
+    "confidence": 1.0
+  }
+}
+JSON
+{% else -%}
+cat > "{{ spec.deliverable.path }}" <<'EOF'
+Reference answer placeholder for {{ spec.name }}.
+EOF
+{% endif -%}
+

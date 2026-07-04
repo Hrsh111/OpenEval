@@ -1,0 +1,8 @@
+{
+  "task": "demo-task",
+  "status": "ok",
+  "answer": {
+    "summary": "Reference answer placeholder for demo-task.",
+    "confidence": 1.0
+  }
+}

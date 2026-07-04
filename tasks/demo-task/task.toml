@@ -1,0 +1,38 @@
+version = "1.0"
+name = "openevallab/demo-task"
+title = "Demo Task"
+
+[metadata]
+task-type = "A"
+difficulty = "medium"
+category = "general"
+tags = ["general"]
+modalities = ["text"]
+parser_name = "pytest"
+
+[deliverable]
+type = "json"
+path = "/app/output/answer.json"
+
+[scoring]
+type = "deterministic"
+
+[scoring.components]
+schema = 0.2
+answer = 0.8
+
+
+[verifier]
+timeout_sec = 600
+
+[agent]
+timeout_sec = 3000
+memory_mb = 4096
+
+[environment]
+build_timeout_sec = 1200
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+gpus = 0
+

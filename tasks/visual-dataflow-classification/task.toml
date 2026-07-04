@@ -1,0 +1,56 @@
+version = "1.1"
+
+[task]
+name = "openevallab/visual-dataflow-classification"
+description = "Investigate the UCI Glass dataset entirely inside the Orange (Orange Data Mining) visual canvas: load glass.tab, compare at least two classifier models with a Test & Score widget, rank the chemical features and save the ranking, save predictions that cover the minority glass types, and scatter the two most informative features."
+authors = []
+keywords = ["orange", "data-mining", "visual-programming", "desktop-gui", "x11", "computer-use", "glass", "feature-ranking", "model-comparison"]
+
+[[sources]]
+source_name = "Glass Identification Data Set (UCI Machine Learning Repository)"
+source_url = "https://archive.ics.uci.edu/dataset/42/glass+identification"
+source_license = "Public Domain (UCI ML Repository / CC BY 4.0)"
+derived_files = [
+    "environment/resources/data/glass.tab",
+    "environment/resources/data/glass.data",
+    "solution/scatter.png",
+]
+notes = "UCI Glass Identification (214 rows, 6 glass types) materialized as an Orange native .tab with the Type column pre-flagged as the class target. solution/ranked.csv, solution/predictions.csv and solution/scatter.png are regenerated from glass.tab by solution/build_reference.py (sklearn RandomForest + matplotlib)."
+
+[metadata]
+source = "visual-dataflow-classification"
+task-type = "A"
+difficulty = "hard"
+category = "computer-use"
+tags = ["computer-use", "x11", "data-mining", "mcp"]
+modalities = ["screenshot"]
+action_kinds = ["gui"]
+coding_actions = false
+terminal_policy = "none"
+scoring = "dataflow_score_only"
+target_duration_minutes = 35
+parser_name = "pytest"
+
+[agent]
+timeout_sec = 3600.0
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+
+[[environment.mcp_servers]]
+name = "openevallab/visual-dataflow-classification"
+transport = "streamable-http"
+url = "http://computer-mcp:8000/mcp"
+args = []
+
+[environment.env]
+NO_PROXY = "computer-mcp,localhost,127.0.0.1"
+no_proxy = "computer-mcp,localhost,127.0.0.1"

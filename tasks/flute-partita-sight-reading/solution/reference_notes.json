@@ -1,0 +1,169 @@
+{
+  "source": "bwv1013.ly (BWV 1013, Mutopia Project, public domain)",
+  "movement": "Allemande (first \\score block)",
+  "midi_file": "bwv1013out.midi",
+  "melody_part_index": 0,
+  "num_measures": 2,
+  "notes": [
+    {
+      "kind": "rest",
+      "pitch": null,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 76,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 81,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 80,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 81,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 84,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 81,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 76,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 69,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 76,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 81,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 80,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 81,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 84,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 81,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 76,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 69,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 72,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 76,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 77,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 68,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 77,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 76,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 74,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 72,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 76,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 80,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 81,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 64,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 74,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 72,
+      "ql": 0.25
+    },
+    {
+      "kind": "note",
+      "pitch": 71,
+      "ql": 0.25
+    }
+  ]
+}

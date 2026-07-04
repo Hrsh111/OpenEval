@@ -1,0 +1,52 @@
+version = "1.1"
+
+[task]
+name = "openevallab/flute-partita-sight-reading"
+description = "Sight-read page 1 of a real published Bach solo-flute partita (BWV 1013) and transcribe measures 1-2 of the opening sixteenth-note run note-for-note in MuseScore, then export MusicXML. Graded by a combination of note accuracy and audio similarity."
+authors = []
+keywords = ["musescore", "music-notation", "sight-reading", "transcription", "desktop-gui", "x11", "computer-use"]
+
+[[sources]]
+source_name = "Mutopia Project - J. S. Bach, Partita in a minor for Solo Flute, BWV 1013"
+source_url = "https://www.mutopiaproject.org/"
+source_license = "Public Domain (Mutopia Project)"
+derived_files = ["environment/resources/data/bwv1013-a4.pdf", "environment/resources/data/bwv1013.ly", "environment/resources/data/score.png"]
+notes = "score.png is page 1 of the REAL published PDF (bwv1013-a4.pdf), rendered with pdftoppm. The hidden ground truth (note sequence: pitch + quarterLength) for measures 1-2 of the first movement is derived by solution/build_reference.py from the SAME LilyPond source (bwv1013.ly) via LilyPond's \\midi output, so the PDF the agent reads and the graded ground truth are consistent. Title 'Partita in a minor for Solo Flute', composer J. S. Bach, BWV 1013, Mutopia Project, Public Domain."
+
+[metadata]
+source = "score-engraving-transcription-pipeline"
+task-type = "A"
+difficulty = "hard"
+category = "computer-use"
+tags = ["computer-use", "x11", "music", "mcp"]
+modalities = ["screenshot", "image", "audio"]
+action_kinds = ["gui"]
+coding_actions = false
+terminal_policy = "none"
+scoring = "transcription_combo"
+target_duration_minutes = 50
+parser_name = "pytest"
+
+[agent]
+timeout_sec = 3600.0
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+
+[[environment.mcp_servers]]
+name = "openevallab/flute-partita-sight-reading"
+transport = "streamable-http"
+url = "http://computer-mcp:8000/mcp"
+args = []
+
+[environment.env]
+NO_PROXY = "computer-mcp,localhost,127.0.0.1"
+no_proxy = "computer-mcp,localhost,127.0.0.1"

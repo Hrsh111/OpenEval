@@ -1,0 +1,18 @@
+{
+  "events": [
+    { "id": "event_01", "label": "splash",    "visible_time_sec": 1.1,    "audio_time_sec": 0.55,   "correction_ms": 550 },
+    { "id": "event_02", "label": "impact",    "visible_time_sec": 2.9,    "audio_time_sec": 2.35,   "correction_ms": 550 },
+    { "id": "event_03", "label": "splash",    "visible_time_sec": 4.533,  "audio_time_sec": 3.983,  "correction_ms": 550 },
+    { "id": "event_04", "label": "splash",    "visible_time_sec": 5.867,  "audio_time_sec": 6.567,  "correction_ms": -700 },
+    { "id": "event_05", "label": "door_slam", "visible_time_sec": 8.233,  "audio_time_sec": 8.933,  "correction_ms": -700 },
+    { "id": "event_06", "label": "splash",    "visible_time_sec": 10.3,   "audio_time_sec": 9.8,    "correction_ms": 500 },
+    { "id": "event_07", "label": "splash",    "visible_time_sec": 12.0,   "audio_time_sec": 11.5,   "correction_ms": 500 }
+  ],
+  "global_offset_ms": 500,
+  "piecewise_offsets": [
+    { "start_sec": 0.0,   "end_sec": 5.2,    "offset_ms": 550 },
+    { "start_sec": 5.2,   "end_sec": 9.267,  "offset_ms": -700 },
+    { "start_sec": 9.267, "end_sec": 14.133, "offset_ms": 500 }
+  ],
+  "summary": "Audio is early ~550 ms at the start, late ~700 ms in the middle, and early ~500 ms at the end; each event's sound was moved onto its visible moment. Two sounds have no visible event and were left alone."
+}

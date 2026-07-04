@@ -1,0 +1,31 @@
+version = "1.0"
+name = "openevallab/occlusion-depth-ordering"
+
+[[sources]]
+source_name = "Original generated synthetic panels (this task)"
+source_url = ""
+source_license = "Task repository license; no third-party rights"
+derived_files = ["environment/resources/panels/panel_01.png"]
+notes = "All panels are synthetic, generated procedurally (environment/make_panels.py) with a fixed seed. Each panel is a flat raster of overlapping same-grey irregular blobs with a hidden draw z-order. No third-party images, fonts, or data. The ground-truth depth orders and overlapping pairs are verifier-only (tests/reference/ground_truth.json)."
+
+[metadata]
+task-type = "A"
+difficulty = "hard"
+category = "visual-reasoning"
+tags = ["perception", "occlusion", "depth-ordering", "no-vision", "deterministic", "inverse"]
+modalities = ["image"]
+parser_name = "pytest"
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 3600.0
+memory_mb = 8192
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 8192
+gpus = 0

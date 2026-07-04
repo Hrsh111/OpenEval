@@ -1,0 +1,35 @@
+# {{ title }}
+
+You are working in a terminal-oriented benchmark environment. Inspect the files
+under `/app`, use shell tools as needed, and write the required result under
+`/app/output`.
+
+## Task
+
+Replace this scaffold with a concrete terminal task such as repairing a program,
+debugging a data pipeline, transforming files, or reconstructing a missing
+artifact. The task should require command-line investigation and a reproducible
+output.
+
+## Deliverable
+
+Write the required result to:
+
+`{{ spec.deliverable.path }}`
+
+Expected deliverable type: `{{ spec.deliverable.type }}`.
+
+## Scoring
+
+The verifier uses deterministic checks with these component weights:
+
+{% for key, value in spec.scoring.components.items() -%}
+- `{{ key }}`: {{ value }}
+{% endfor %}
+
+## Constraints
+
+- Do not use network access.
+- Keep all outputs under `/app/output`.
+- Document task assets and licenses in `SOURCES.md`.
+

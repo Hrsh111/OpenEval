@@ -1,0 +1,23 @@
+FROM python:{{ spec.environment.python }}-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+{% set apt_packages = ["bash", "ca-certificates"] + spec.environment.apt -%}
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends {% for package in apt_packages %}{{ package | shell_quote }} {% endfor %} \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . /app
+
+{% set pip_packages = ["pytest"] + spec.environment.pip -%}
+RUN python -m pip install --no-cache-dir --upgrade pip \
+    && python -m pip install --no-cache-dir {% for package in pip_packages %}{{ package | shell_quote }} {% endfor %} \
+    && chmod +x /app/solve.sh /app/test.sh /app/solution/solve.sh
+
+RUN mkdir -p /app/output /app/data \
+    && if [ -d /app/environment/resources ]; then cp -R /app/environment/resources/. /app/data/; fi
+
+CMD ["/app/test.sh"]
+

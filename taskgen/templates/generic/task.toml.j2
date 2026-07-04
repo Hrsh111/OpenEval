@@ -1,0 +1,38 @@
+version = "1.0"
+name = {{ namespace | json_quote }}
+title = {{ title | json_quote }}
+
+[metadata]
+task-type = "A"
+difficulty = {{ spec.difficulty | json_quote }}
+category = {{ spec.category | json_quote }}
+tags = {{ spec.tags | toml_array }}
+modalities = {{ spec.modalities | toml_array }}
+parser_name = "pytest"
+
+[deliverable]
+type = {{ spec.deliverable.type | json_quote }}
+path = {{ spec.deliverable.path | json_quote }}
+
+[scoring]
+type = {{ spec.scoring.type | json_quote }}
+
+[scoring.components]
+{% for key, value in spec.scoring.components.items() -%}
+{{ key | toml_key }} = {{ value }}
+{% endfor %}
+
+[verifier]
+timeout_sec = {{ spec.metadata.timeout_sec }}
+
+[agent]
+timeout_sec = {{ spec.metadata.timeout_sec * 5 }}
+memory_mb = {{ spec.metadata.memory_mb }}
+
+[environment]
+build_timeout_sec = 1200
+cpus = {{ spec.metadata.cpus }}
+memory_mb = {{ spec.metadata.memory_mb }}
+storage_mb = 8192
+gpus = {{ spec.metadata.gpus }}
+

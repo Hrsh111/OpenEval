@@ -1,0 +1,35 @@
+# {{ title }}
+
+You are working in a multimodal benchmark environment. Use the provided assets
+under `/app/data` and combine evidence across modalities to produce the required
+structured output.
+
+## Task
+
+Replace this scaffold with a task that genuinely requires multiple modalities,
+such as audio plus video timing, image plus metadata reconciliation, or visual
+events plus text constraints. Avoid designs where a single modality is enough.
+
+## Deliverable
+
+Write the required result to:
+
+`{{ spec.deliverable.path }}`
+
+Expected deliverable type: `{{ spec.deliverable.type }}`.
+
+## Scoring
+
+The verifier uses deterministic checks with these component weights:
+
+{% for key, value in spec.scoring.components.items() -%}
+- `{{ key }}`: {{ value }}
+{% endfor %}
+
+## Constraints
+
+- Do not use network access.
+- Use evidence from all required modalities.
+- Keep outputs reproducible across runs.
+- Document media sources and licenses in `SOURCES.md`.
+

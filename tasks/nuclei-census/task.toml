@@ -1,0 +1,34 @@
+version = "1.0"
+name = "openevallab/nuclei-census"
+
+[[sources]]
+source_name = "2018 Data Science Bowl nuclei segmentation dataset (BBBC038, Broad Bioimage Benchmark Collection)"
+source_url = "https://bbbc.broadinstitute.org/BBBC038"
+source_license = "Creative Commons CC0 1.0 (public domain dedication); see SOURCES.md"
+derived_files = [
+  "environment/resources/fields/field_01.png",
+  "tests/reference/ground_truth.json",
+]
+notes = "Real hematoxylin (H&E) histopathology fields with expert per-nucleus instance masks. The 10 fields with the lowest classical-watershed detection F1 were selected; each image was copied under a generic name (dataset hash removed) so the count cannot be looked up. Per-nucleus centroids and areas (the ground truth) and the instance-label images are verifier-only under tests/reference/."
+
+[metadata]
+task-type = "A"
+difficulty = "hard"
+category = "biomedical-image-analysis"
+tags = ["microscopy", "histopathology", "cell-segmentation", "morphometry", "nuclei", "watershed", "no-vision", "deterministic"]
+modalities = ["image"]
+parser_name = "pytest"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 3600.0
+memory_mb = 8192
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 8192
+gpus = 0

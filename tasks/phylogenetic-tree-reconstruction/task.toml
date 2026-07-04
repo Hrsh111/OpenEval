@@ -1,0 +1,52 @@
+version = "1.1"
+
+[task]
+name = "openevallab/phylogenetic-tree-reconstruction"
+description = "Reconstruct a phylogenetic tree from real unaligned mammalian DNA sequences using the SeaView GUI: align the sequences, build a tree, and export it as Newick."
+authors = []
+keywords = ["seaview", "phylogenetics", "bioinformatics", "alignment", "desktop-gui", "x11", "computer-use"]
+
+[[sources]]
+source_name = "NCBI RefSeq mammalian mitochondrial genomes (cytochrome b CDS)"
+source_url = "https://www.ncbi.nlm.nih.gov/"
+source_license = "Public Domain (NCBI)"
+derived_files = ["environment/resources/data/sequences.fasta", "environment/resources/data/species_guide.png"]
+notes = "sequences.fasta contains 8 unaligned cytochrome b (CYTB) coding sequences extracted from public-domain NCBI RefSeq complete mitogenomes: Human NC_012920.1, Chimpanzee NC_001643.1, Gorilla NC_001645.1, Orangutan NC_001646.1, Mouse NC_005089.1, Rat NC_001665.2, Dog NC_002008.4, Cat NC_001700.1. The FASTA headers are the common species names used as leaf labels. This is the only ground-truth-bearing asset copied into the solver workspace. The verifier scores the agent's exported Newick tree by bipartition recall against the hidden canonical mammalian species tree."
+
+[metadata]
+source = "phylogenetic-tree-reconstruction-pipeline"
+task-type = "A"
+difficulty = "hard"
+category = "computer-use"
+tags = ["computer-use", "x11", "bioinformatics", "phylogenetics", "mcp"]
+modalities = ["screenshot"]
+action_kinds = ["gui"]
+coding_actions = false
+terminal_policy = "none"
+scoring = "tree_accuracy"
+target_duration_minutes = 40
+parser_name = "pytest"
+
+[agent]
+timeout_sec = 3600.0
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+
+[[environment.mcp_servers]]
+name = "openevallab/phylogenetic-tree-reconstruction"
+transport = "streamable-http"
+url = "http://computer-mcp:8000/mcp"
+args = []
+
+[environment.env]
+NO_PROXY = "computer-mcp,localhost,127.0.0.1"
+no_proxy = "computer-mcp,localhost,127.0.0.1"

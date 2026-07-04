@@ -1,0 +1,52 @@
+version = "1.1"
+
+[task]
+name = "openevallab/molecule-structure-drawing"
+description = "Redraw a chemical structure shown in a depiction image inside a GUI chemistry editor, then export a machine-readable MDL molfile."
+authors = []
+keywords = ["xdrawchem", "chemistry", "structure", "desktop-gui", "x11", "computer-use"]
+
+[[sources]]
+source_name = "PubChem Compound CID 441071 (strychnine)"
+source_url = "https://pubchem.ncbi.nlm.nih.gov/compound/441071"
+source_license = "Public Domain (NIH/NLM PubChem)"
+derived_files = ["environment/resources/data/structure.png"]
+notes = "structure.png is the public-domain PubChem 2D structure depiction of strychnine (CID 441071) at 600x600, the only ground-truth-bearing asset copied into the solver-visible workspace/MCP resources. Strychnine is a complex heptacyclic alkaloid chosen to make the redraw genuinely hard. The verifier canonicalizes the agent's exported molfile and compares it against hidden verifier-only canonical structure data."
+
+[metadata]
+source = "molecule-structure-drawing-pipeline"
+task-type = "A"
+difficulty = "hard"
+category = "computer-use"
+tags = ["computer-use", "x11", "chemistry", "mcp"]
+modalities = ["screenshot", "image"]
+action_kinds = ["gui"]
+coding_actions = false
+terminal_policy = "none"
+scoring = "structure_identity_only"
+target_duration_minutes = 30
+parser_name = "pytest"
+
+[agent]
+timeout_sec = 3600.0
+memory_mb = 4096
+
+[verifier]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+gpus = 0
+
+[[environment.mcp_servers]]
+name = "openevallab/molecule-structure-drawing"
+transport = "streamable-http"
+url = "http://computer-mcp:8000/mcp"
+args = []
+
+[environment.env]
+NO_PROXY = "computer-mcp,localhost,127.0.0.1"
+no_proxy = "computer-mcp,localhost,127.0.0.1"

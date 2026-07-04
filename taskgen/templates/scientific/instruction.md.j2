@@ -1,0 +1,36 @@
+# {{ title }}
+
+You are working in a scientific reasoning benchmark environment. Inspect the
+provided data under `/app/data`, build a reproducible analysis, and write the
+required output under `/app/output`.
+
+## Task
+
+Replace this scaffold with a concrete scientific task such as fitting a model,
+reconstructing a structure, validating a hypothesis, or producing calibrated
+measurements. The task should be answerable from the provided artifacts and
+graded deterministically.
+
+## Deliverable
+
+Write the required result to:
+
+`{{ spec.deliverable.path }}`
+
+Expected deliverable type: `{{ spec.deliverable.type }}`.
+
+## Scoring
+
+The verifier uses deterministic checks with these component weights:
+
+{% for key, value in spec.scoring.components.items() -%}
+- `{{ key }}`: {{ value }}
+{% endfor %}
+
+## Constraints
+
+- Do not use network access.
+- Record units and assumptions in the output when applicable.
+- Keep generated artifacts under `/app/output`.
+- Document datasets, generated assets, and licenses in `SOURCES.md`.
+

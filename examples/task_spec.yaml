@@ -1,0 +1,36 @@
+name: av-sync-lite
+title: Audio Video Synchronization Lite
+template: multimodal
+category: audio-video-sync
+difficulty: medium
+tags:
+  - audio
+  - video
+  - synchronization
+  - ffmpeg
+modalities:
+  - video
+  - audio
+deliverable:
+  type: json
+  path: /app/output/sync_events.json
+scoring:
+  type: deterministic
+  components:
+    schema: 0.1
+    event_detection: 0.2
+    timing: 0.5
+    sync_model: 0.2
+environment:
+  python: "3.11"
+  apt:
+    - ffmpeg
+  pip:
+    - numpy
+    - scipy
+    - opencv-python
+metadata:
+  timeout_sec: 600
+  memory_mb: 4096
+  cpus: 4
+
